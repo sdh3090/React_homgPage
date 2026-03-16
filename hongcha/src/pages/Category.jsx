@@ -1,32 +1,28 @@
 import { useParams } from "react-router-dom"
+import ProductGrid from "../components/ProductGrid";
+import { useFilteredProducts } from "../hooks/useFilteredProducts";
 import products from "../data/products";
-import ProductCard from "../components/ProductCard";
 
 export default function Category() {
     const { type } = useParams();
 
-    const filtered = products.filter((p) => p.category === type);
+    const filteredProducts = useFilteredProducts(
+        products,
+        (p) => p.category === type,
+        [type]
+    );
 
     return (
         <section className="products">
             <h2>{type} 카테고리</h2>
 
-            <div className="product-grid">
-                {filtered.length === 0 ? (
-                    <p>등록된 상품이 없습니다.</p>
-                ) : (
-                    filtered.map((item) => (
-                        <ProductCard 
-                            key={item.id}
-                            id={item.id}
-                            img={item.img}
-                            name={item.name}
-                            price={item.price}
-                        />
-                    ))
-                )}
-            </div>
+            <ProductGrid products={filteredProducts} />
         </section>
     );
 
 }
+
+// Category.jsx
+// URL 파라미터 읽기
+// 상품 필터링
+// 데이터 준비 담당

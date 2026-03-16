@@ -17,7 +17,11 @@ function Hero() {
         }, 4000);
 
         return () => clearInterval(interval);
-    }, [slides.length]);
+    }, [slides.length
+
+
+        
+    ]);
 
     return (
         <section className="hero">
